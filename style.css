@@ -1,0 +1,319 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #a064ff; /* Roxo Místico */
+  --secondary-color: #e8eaed;
+  --tertiary-color: #9aa0a6;
+  --bg-color: #101015; /* Fundo Ultra Escuro */
+  --card-bg-color: #1a1a20;
+  --accent-red: #d84315; /* Vermelho da Gema */
+  --text-light: #f1f1f1;
+  --shadow-glow: 0 0 10px rgba(160, 100, 255, 0.5), 0 0 5px var(--accent-red);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--secondary-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Quicksand", sans-serif;
+}
+
+.main-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+header {
+  padding: 2rem 1rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--bg-color);
+  z-index: 10;
+  border-bottom: 2px solid var(--card-bg-color);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary-color);
+  font-family: "Cinzel", serif;
+  text-shadow: 0 0 15px var(--primary-color);
+}
+
+/* Efeito de Joia Vermelha/Gema */
+.profile-frame {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 15px 5px var(--accent-red),
+    0 0 5px 2px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+  transform: scale(1.05);
+}
+
+.about-me {
+  text-align: center;
+  max-width: 700px;
+  line-height: 1.6;
+  background: var(--card-bg-color);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--tertiary-color);
+}
+
+.about-me strong {
+  color: var(--primary-color);
+}
+
+/* Links Sociais Destacados */
+.social-links-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.social-links-container a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.social-links-container a:hover {
+  background-color: var(--primary-color);
+  color: var(--bg-color);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(160, 100, 255, 0.4);
+}
+
+/* Estilo do Botão e Busca */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.search-container input {
+  padding: 0.75rem 1.25rem;
+  border-radius: 2rem;
+  border: 2px solid var(--tertiary-color);
+  background: var(--card-bg-color);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--secondary-color);
+  width: 25rem;
+  margin-right: 0.5rem;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-color);
+}
+
+#botao-busca {
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  background-color: var(--primary-color);
+  color: var(--bg-color);
+  transition: all 0.3s ease;
+}
+
+#botao-busca:hover {
+  background-color: var(--accent-red);
+  color: var(--text-light);
+  transform: scale(1.05);
+  box-shadow: 0 0 10px var(--accent-red);
+}
+
+/* ------------------------------------------- */
+/* SEÇÃO DE CARDS (Layout e Estilo) */
+/* ------------------------------------------- */
+.knowledge-cards {
+  margin-top: 3rem;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding-bottom: 4rem;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.knowledge-cards h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-family: "Cinzel", serif;
+  grid-column: 1 / -1;
+}
+
+/* Card base */
+.card {
+  background: var(--card-bg-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  display: block;
+  cursor: default; /* Importante: Remove o cursor de mão no card inteiro */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(160, 100, 255, 0.6), var(--shadow-glow);
+  border-color: var(--primary-color);
+}
+
+.card-icon {
+  font-size: 3rem;
+  color: var(--accent-red);
+  margin-bottom: 0.5rem;
+  display: block;
+  text-shadow: 0 0 5px var(--accent-red);
+}
+
+.card h3 {
+  color: var(--primary-color);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: "Cinzel", serif;
+}
+
+/* Botão de expansão SEMPRE VISÍVEL */
+.action-button {
+  background-color: var(--primary-color);
+  color: var(--bg-color);
+  font-weight: 700;
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0 auto;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-family: "Cinzel", serif;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background-color: var(--accent-red);
+  color: var(--text-light);
+}
+
+/* Conteúdo que será oculto/expandido */
+.card-expand-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+  padding-top: 0;
+
+  display: block;
+  margin-top: 1rem;
+}
+
+/* Estado de EXPANSÃO: A classe 'expanded' é adicionada via JavaScript */
+.card.expanded .card-expand-content {
+  max-height: 300px;
+  opacity: 1;
+  padding-top: 0;
+
+  display: block;
+}
+
+/* Estilo para a descrição dentro do conteúdo expandido */
+.detail-text {
+  font-style: italic;
+  color: var(--secondary-color);
+  margin-bottom: 0;
+  padding: 0;
+}
+
+/* ------------------------------------------- */
+/* RODAPÉ E MEDIA QUERIES */
+/* ------------------------------------------- */
+.footer {
+  width: 100%;
+  color: var(--tertiary-color);
+  background-color: var(--card-bg-color);
+  padding: 15px 20px;
+  border-top: 1px solid #3c4043;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .search-container input {
+    width: 90%;
+    margin: 0;
+  }
+  #botao-busca {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+  .knowledge-cards {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+}

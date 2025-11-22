@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "titulo": "Feitiços Fundamentais (HTML & CSS)",
+    "descricao": "HTML é o esqueleto que dá forma a tudo na web, enquanto o CSS é a poção de estilo que colore e dá vida, criando visuais incríveis. Juntos, eles formam a base de qualquer feitiço digital, garantindo que suas criações sejam não apenas funcionais, mas também deslumbrantes em qualquer dispositivo.",
+    "icone": "fas fa-scroll",
+    "link": "#fundamentos"
+  },
+  {
+    "id": 2,
+    "titulo": "Encantos Dinâmicos (JavaScript)",
+    "descricao": "Se HTML e CSS são o corpo, o JavaScript é a alma que o anima. Com ele, criamos portais interativos, botões que reagem ao toque e magias que acontecem em tempo real. É o poder de dar vida e inteligência às suas páginas, transformando-as de pergaminhos estáticos em artefatos mágicos e dinâmicos.",
+    "icone": "fas fa-wand-magic-sparkles",
+    "link": "#javascript"
+  },
+  {
+    "id": 3,
+    "titulo": "O Código da Sombras (Semântica e Ética)",
+    "descricao": "Um grande mago não apenas lança feitiços, mas o faz com sabedoria e responsabilidade. Aqui aprendemos a escrever um código limpo, que qualquer outro mago possa entender, e a criar magias acessíveis para todos, incluindo aqueles com diferentes habilidades. É a arte de construir um legado de código ético e de alta qualidade.",
+    "icone": "fas fa-book-skull",
+    "link": "#etica"
+  }
+]
