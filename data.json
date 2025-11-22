@@ -1,23 +1,202 @@
 [
   {
-    "id": 1,
-    "titulo": "Feitiços Fundamentais (HTML & CSS)",
-    "descricao": "HTML é o esqueleto que dá forma a tudo na web, enquanto o CSS é a poção de estilo que colore e dá vida, criando visuais incríveis. Juntos, eles formam a base de qualquer feitiço digital, garantindo que suas criações sejam não apenas funcionais, mas também deslumbrantes em qualquer dispositivo.",
-    "icone": "fas fa-scroll",
-    "link": "#fundamentos"
+    "titulo": "SvelteKit",
+    "descricao": "O caldeirão que ferve componentes, forjando aplicações que flutuam na névoa da velocidade.",
+    "icone": "fab fa-svelte",
+    "link": "https://kit.svelte.dev/",
+    "tags": ["framework", "frontend", "ssr"],
+    "id": 1
   },
   {
-    "id": 2,
-    "titulo": "Encantos Dinâmicos (JavaScript)",
-    "descricao": "Se HTML e CSS são o corpo, o JavaScript é a alma que o anima. Com ele, criamos portais interativos, botões que reagem ao toque e magias que acontecem em tempo real. É o poder de dar vida e inteligência às suas páginas, transformando-as de pergaminhos estáticos em artefatos mágicos e dinâmicos.",
-    "icone": "fas fa-wand-magic-sparkles",
-    "link": "#javascript"
+    "titulo": "Astro",
+    "descricao": "Uma lanterna mágica que ilumina apenas o que é essencial, deixando o peso dos feitiços oculto nas sombras.",
+    "icone": "fas fa-lightbulb",
+    "link": "https://astro.build/",
+    "tags": ["ssr", "static", "tooling"],
+    "id": 2
   },
   {
-    "id": 3,
-    "titulo": "O Código da Sombras (Semântica e Ética)",
-    "descricao": "Um grande mago não apenas lança feitiços, mas o faz com sabedoria e responsabilidade. Aqui aprendemos a escrever um código limpo, que qualquer outro mago possa entender, e a criar magias acessíveis para todos, incluindo aqueles com diferentes habilidades. É a arte de construir um legado de código ético e de alta qualidade.",
-    "icone": "fas fa-book-skull",
-    "link": "#etica"
+    "titulo": "Bun",
+    "descricao": "O novo elemental de JavaScript, invocado para acelerar rituais de execução e testes a velocidades sobrenaturais.",
+    "icone": "fas fa-rabbit-fast",
+    "link": "https://bun.sh/",
+    "tags": ["runtime", "tooling", "javascript"],
+    "id": 3
+  },
+  {
+    "titulo": "SurrealDB",
+    "descricao": "Um grimório poliglota que guarda segredos em formato gráfico, relacional e de documentos sob um único selo arcano.",
+    "icone": "fas fa-database",
+    "link": "https://surrealdb.com/",
+    "tags": ["banco de dados", "multimodelo", "nosql"],
+    "id": 4
+  },
+  {
+    "titulo": "SolidJS",
+    "descricao": "Este pacto oferece reatividade sem o peso do DOM virtual, um espelho puro que reflete o estado sem ilusões.",
+    "icone": "fas fa-gem",
+    "link": "https://www.solidjs.com/",
+    "tags": ["framework", "frontend", "reatividade"],
+    "id": 5
+  },
+  {
+    "titulo": "Deno",
+    "descricao": "Um guardião selado que elimina as maldições de segurança herdadas, exigindo permissões claras para seus rituais de execução.",
+    "icone": "fab fa-deno",
+    "link": "https://deno.com/",
+    "tags": ["runtime", "typescript", "backend"],
+    "id": 6
+  },
+  {
+    "titulo": "Qwik",
+    "descricao": "A arte da ressuscitação instantânea, onde o código permanece adormecido até o toque da interação do usuário, economizando energia mágica.",
+    "icone": "fas fa-bolt",
+    "link": "https://qwik.builder.io/",
+    "tags": ["framework", "frontend", "ressuscitação"],
+    "id": 7
+  },
+  {
+    "titulo": "tRPC",
+    "descricao": "Um feitiço de invocação que garante a conexão mística entre o cliente e o servidor usando a própria essência tipada do TypeScript.",
+    "icone": "fas fa-link",
+    "link": "https://trpc.io/",
+    "tags": ["api", "typescript", "backend"],
+    "id": 8
+  },
+  {
+    "titulo": "HTMX",
+    "descricao": "O poder de estender a teia de HyperText, permitindo que a própria marcação execute comandos de invocação da escuridão.",
+    "icone": "fas fa-wand-magic",
+    "link": "https://htmx.org/",
+    "tags": ["frontend", "micro-framework", "html"],
+    "id": 9
+  },
+  {
+    "titulo": "PlanetScale",
+    "descricao": "Uma dimensão de banco de dados MySQL que se estende infinitamente, protegida contra a corrupção do tempo e falhas catastróficas.",
+    "icone": "fas fa-cloud-scale",
+    "link": "https://planetscale.com/",
+    "tags": ["banco de dados", "mysql", "serverless"],
+    "id": 10
+  },
+  {
+    "titulo": "Playwright",
+    "descricao": "Um fantasma automatizado que percorre a masmorra do navegador, validando cada canto escuro da interface sem hesitar.",
+    "icone": "fas fa-ghost",
+    "link": "https://playwright.dev/",
+    "tags": ["testes", "e2e", "automação"],
+    "id": 11
+  },
+  {
+    "titulo": "Vue 3 (Composition API)",
+    "descricao": "A transmutação alquímica de código, organizando elixires reativos em poções reutilizáveis e fáceis de misturar.",
+    "icone": "fab fa-vuejs",
+    "link": "https://vuejs.org/",
+    "tags": ["framework", "frontend", "composition"],
+    "id": 12
+  },
+  {
+    "titulo": "Rust (Actix Web)",
+    "descricao": "Uma armadura de ferro fundido para o servidor, garantindo que a execução seja livre de falhas e veloz como um raio espectral.",
+    "icone": "fab fa-rust",
+    "link": "https://actix.rs/",
+    "tags": ["backend", "linguagem", "performance"],
+    "id": 13
+  },
+  {
+    "titulo": "FastAPI",
+    "descricao": "O servo Python que atende a chamados HTTP com a rapidez de um dragão, cuspindo validação Pydantic em segundos.",
+    "icone": "fab fa-python",
+    "link": "https://fastapi.tiangolo.com/",
+    "tags": ["framework", "backend", "python"],
+    "id": 14
+  },
+  {
+    "titulo": "Nx (Monorepo)",
+    "descricao": "O mapa astral que organiza constelações de projetos sob um único céu, facilitando a coordenação mágica das dependências.",
+    "icone": "fas fa-sitemap",
+    "link": "https://nx.dev/",
+    "tags": ["tooling", "monorepo", "gerenciamento"],
+    "id": 15
+  },
+  {
+    "titulo": "Turborepo",
+    "descricao": "O motor a jato que impulsiona o cache do monorepo, ignorando rituais que já foram concluídos e selados.",
+    "icone": "fas fa-gauge-high",
+    "link": "https://turbo.build/repo",
+    "tags": ["tooling", "monorepo", "performance"],
+    "id": 16
+  },
+  {
+    "titulo": "Vitest",
+    "descricao": "Um teste de pureza ultrarrápido, capaz de avaliar a essência do seu código sem carregar todo o peso do ambiente de invocação.",
+    "icone": "fas fa-vial",
+    "link": "https://vitest.dev/",
+    "tags": ["testes", "javascript", "tooling"],
+    "id": 17
+  },
+  {
+    "titulo": "Alpine.js",
+    "descricao": "Pequenos talismãs de JavaScript embutidos diretamente no HTML, concedendo poderes reativos menores sem a necessidade de um grande círculo arcano.",
+    "icone": "fas fa-leaf",
+    "link": "https://alpinejs.dev/",
+    "tags": ["framework", "frontend", "leve"],
+    "id": 18
+  },
+  {
+    "titulo": "WebAssembly (Wasm)",
+    "descricao": "A linguagem ancestral da máquina, traduzindo feitiços complexos de outras dimensões para execução na velocidade da luz.",
+    "icone": "fas fa-gears",
+    "link": "https://webassembly.org/",
+    "tags": ["performance", "runtime", "linguagem"],
+    "id": 19
+  },
+  {
+    "titulo": "Supabase",
+    "descricao": "Um portal aberto para os mistérios do PostgreSQL, adornado com chaves de autenticação e sussurros de dados em tempo real.",
+    "icone": "fas fa-database",
+    "link": "https://supabase.com/",
+    "tags": ["baas", "banco de dados", "backend"],
+    "id": 20
+  },
+  {
+    "titulo": "Redis Stack",
+    "descricao": "Uma cripta de memória que guarda segredos temporários e executa magias complexas de busca em um piscar de olhos espectral.",
+    "icone": "fab fa-stack-overflow",
+    "link": "https://redis.io/",
+    "tags": ["banco de dados", "cache", "nosql"],
+    "id": 21
+  },
+  {
+    "titulo": "ClickHouse",
+    "descricao": "O oráculo analítico que devora vastos pergaminhos de dados e revela padrões escondidos nas sombras do Big Data.",
+    "icone": "fas fa-chart-line",
+    "link": "https://clickhouse.com/",
+    "tags": ["banco de dados", "analytics", "olap"],
+    "id": 22
+  },
+  {
+    "titulo": "Go (Gin Framework)",
+    "descricao": "Uma armação robusta e eficiente para o servidor, erguida com a simplicidade e velocidade da linguagem Go, resistente a trevas.",
+    "icone": "fas fa-crow",
+    "link": "https://gin-gonic.com/",
+    "tags": ["framework", "backend", "go"],
+    "id": 23
+  },
+  {
+    "titulo": "Clerk",
+    "descricao": "O selo de autenticação que guarda as portas do reino digital, gerenciando identidades com um toque de mágica criptográfica.",
+    "icone": "fas fa-id-badge",
+    "link": "https://clerk.com/",
+    "tags": ["autenticacao", "baas", "frontend"],
+    "id": 24
+  },
+  {
+    "titulo": "Edge Functions",
+    "descricao": "Pequenos espíritos invocados para executar rituais na borda do mundo, próximos aos usuários, diminuindo a latência da jornada.",
+    "icone": "fas fa-globe",
+    "link": "https://vercel.com/docs/concepts/functions/edge-functions",
+    "tags": ["serverless", "cdn", "backend"],
+    "id": 25
   }
 ]
