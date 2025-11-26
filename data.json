@@ -2,201 +2,832 @@
   {
     "titulo": "SvelteKit",
     "descricao": "O caldeirão que ferve componentes, forjando aplicações que flutuam na névoa da velocidade.",
+    "descricao_longa": "SvelteKit é um framework moderno para construção de aplicações web rápidas e otimizadas. Ele utiliza a compilação do Svelte para gerar código altamente performático, suportando SSR (Server-Side Rendering), SSG (Static Site Generation) e rotas dinâmicas. Ideal para projetos que buscam performance, simplicidade e uma curva de aprendizado suave.",
     "icone": "fab fa-svelte",
     "link": "https://kit.svelte.dev/",
     "tags": ["framework", "frontend", "ssr"],
-    "id": 1
+    "id": 1,
+    "exemplo_uso": "import { onMount } from 'svelte';\n\nonMount(() => {\n  console.log('Componente montado!');\n});",
+    "principais_recursos": [
+      "Renderização híbrida (SSR, SSG, SPA)",
+      "Roteamento baseado em arquivos",
+      "Compilação para JavaScript puro",
+      "Suporte a endpoints API"
+    ],
+    "quando_usar": [
+      "Projetos que exigem alta performance",
+      "Aplicações com SEO avançado",
+      "Desenvolvimento rápido de protótipos"
+    ],
+    "quando_evitar": [
+      "Projetos que dependem fortemente de bibliotecas React",
+      "Equipes sem experiência com Svelte"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://kit.svelte.dev/docs"
+      },
+      { "titulo": "Tutorial Interativo", "url": "https://learn.svelte.dev/" }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "Svelte Team"
   },
   {
     "titulo": "Astro",
     "descricao": "Uma lanterna mágica que ilumina apenas o que é essencial, deixando o peso dos feitiços oculto nas sombras.",
+    "descricao_longa": "Astro é um framework para construção de sites estáticos e dinâmicos, focado em entregar apenas o necessário ao navegador. Ele permite usar múltiplos frameworks (React, Vue, Svelte, etc.) em um mesmo projeto e prioriza a geração de HTML estático, otimizando o carregamento e o SEO.",
     "icone": "fas fa-lightbulb",
     "link": "https://astro.build/",
     "tags": ["ssr", "static", "tooling"],
-    "id": 2
+    "id": 2,
+    "exemplo_uso": "---\nimport Layout from '../layouts/Layout.astro';\n---\n<Layout>\n  <h1>Olá, Astro!</h1>\n</Layout>",
+    "principais_recursos": [
+      "Entrega zero-JS por padrão",
+      "Suporte a múltiplos frameworks",
+      "Geração estática e SSR",
+      "Componentes isolados"
+    ],
+    "quando_usar": [
+      "Sites estáticos com alta performance",
+      "Projetos que misturam diferentes frameworks",
+      "SEO é prioridade"
+    ],
+    "quando_evitar": [
+      "Aplicações SPA altamente interativas",
+      "Necessidade de renderização client-side complexa"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://docs.astro.build/" },
+      {
+        "titulo": "Guia de Início Rápido",
+        "url": "https://docs.astro.build/pt/getting-started/"
+      }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "Astro Technology Company"
   },
   {
     "titulo": "Bun",
     "descricao": "O novo elemental de JavaScript, invocado para acelerar rituais de execução e testes a velocidades sobrenaturais.",
+    "descricao_longa": "Bun é um runtime moderno para JavaScript e TypeScript, focado em performance. Ele substitui Node.js em muitos cenários, trazendo um bundler, test runner e gerenciador de pacotes integrados, tudo escrito em Zig para máxima velocidade.",
     "icone": "fas fa-rabbit-fast",
     "link": "https://bun.sh/",
     "tags": ["runtime", "tooling", "javascript"],
-    "id": 3
+    "id": 3,
+    "exemplo_uso": "bun run index.ts",
+    "principais_recursos": [
+      "Runtime ultrarrápido",
+      "Bundler e test runner integrados",
+      "Gerenciador de pacotes próprio",
+      "Compatibilidade com APIs Node.js"
+    ],
+    "quando_usar": [
+      "Projetos que exigem build e testes rápidos",
+      "Ambientes de desenvolvimento modernos",
+      "Substituição de Node.js para scripts e apps"
+    ],
+    "quando_evitar": [
+      "Dependências que usam APIs Node.js não suportadas",
+      "Ambientes de produção que exigem maturidade máxima"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://bun.sh/docs" },
+      {
+        "titulo": "Comparação com Node.js",
+        "url": "https://bun.sh/docs/runtime/nodejs"
+      }
+    ],
+    "ano_lancamento": 2022,
+    "autor": "Jarred Sumner"
   },
   {
     "titulo": "SurrealDB",
     "descricao": "Um grimório poliglota que guarda segredos em formato gráfico, relacional e de documentos sob um único selo arcano.",
+    "descricao_longa": "SurrealDB é um banco de dados multimodelo que combina recursos de bancos relacionais, NoSQL e grafos. Ele permite consultas SQL-like, autenticação, permissões e armazenamento de dados estruturados, semiestruturados e relacionais em um só lugar.",
     "icone": "fas fa-database",
     "link": "https://surrealdb.com/",
     "tags": ["banco de dados", "multimodelo", "nosql"],
-    "id": 4
+    "id": 4,
+    "exemplo_uso": "SELECT * FROM users WHERE age > 18;",
+    "principais_recursos": [
+      "Multimodelo: relacional, documento e grafo",
+      "Consultas SQL-like",
+      "Autenticação e permissões nativas",
+      "Armazenamento embutido ou distribuído"
+    ],
+    "quando_usar": [
+      "Projetos que exigem flexibilidade de modelo de dados",
+      "Aplicações que misturam relacionamentos complexos e documentos"
+    ],
+    "quando_evitar": [
+      "Necessidade de banco de dados amplamente consolidado",
+      "Ambientes com requisitos de compliance muito rígidos"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://surrealdb.com/docs" },
+      {
+        "titulo": "Repositório GitHub",
+        "url": "https://github.com/surrealdb/surrealdb"
+      }
+    ],
+    "ano_lancamento": 2022,
+    "autor": "SurrealDB Team"
   },
   {
     "titulo": "SolidJS",
     "descricao": "Este pacto oferece reatividade sem o peso do DOM virtual, um espelho puro que reflete o estado sem ilusões.",
+    "descricao_longa": "SolidJS é um framework reativo para interfaces web, que evita o uso de Virtual DOM para alcançar máxima performance. Ele utiliza sinais reativos e compilação eficiente, tornando-se ideal para aplicações interativas e responsivas.",
     "icone": "fas fa-gem",
     "link": "https://www.solidjs.com/",
     "tags": ["framework", "frontend", "reatividade"],
-    "id": 5
+    "id": 5,
+    "exemplo_uso": "import { createSignal } from 'solid-js';\nconst [count, setCount] = createSignal(0);",
+    "principais_recursos": [
+      "Reatividade baseada em sinais",
+      "Sem Virtual DOM",
+      "Compilação eficiente",
+      "Componentização moderna"
+    ],
+    "quando_usar": [
+      "Apps que exigem alta performance e reatividade",
+      "Projetos que buscam simplicidade e controle"
+    ],
+    "quando_evitar": [
+      "Equipes acostumadas com frameworks tradicionais",
+      "Necessidade de grande ecossistema de plugins"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://www.solidjs.com/docs"
+      },
+      {
+        "titulo": "Tutorial Interativo",
+        "url": "https://www.solidjs.com/tutorial"
+      }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "Ryan Carniato"
   },
   {
     "titulo": "Deno",
     "descricao": "Um guardião selado que elimina as maldições de segurança herdadas, exigindo permissões claras para seus rituais de execução.",
+    "descricao_longa": "Deno é um runtime seguro para JavaScript e TypeScript, criado pelos mesmos autores do Node.js. Ele traz permissões explícitas, suporte nativo a TypeScript, módulos ES e um ambiente moderno para scripts e servidores.",
     "icone": "fab fa-deno",
     "link": "https://deno.com/",
     "tags": ["runtime", "typescript", "backend"],
-    "id": 6
+    "id": 6,
+    "exemplo_uso": "deno run --allow-net server.ts",
+    "principais_recursos": [
+      "Permissões explícitas de execução",
+      "Suporte nativo a TypeScript",
+      "Módulos ES por URL",
+      "Ferramentas integradas (test, lint, fmt)"
+    ],
+    "quando_usar": [
+      "Scripts e servidores modernos",
+      "Ambientes que exigem segurança reforçada"
+    ],
+    "quando_evitar": [
+      "Projetos que dependem fortemente do ecossistema Node.js",
+      "Necessidade de bibliotecas C/C++ nativas"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://deno.com/manual" },
+      {
+        "titulo": "Guia de Permissões",
+        "url": "https://deno.com/manual@v1.35.1/getting_started/permissions"
+      }
+    ],
+    "ano_lancamento": 2020,
+    "autor": "Ryan Dahl"
   },
   {
     "titulo": "Qwik",
     "descricao": "A arte da ressuscitação instantânea, onde o código permanece adormecido até o toque da interação do usuário, economizando energia mágica.",
+    "descricao_longa": "Qwik é um framework web focado em 'resumability', permitindo que aplicações sejam carregadas instantaneamente e só executem código quando necessário. Ideal para experiências ultra rápidas e interativas, com foco em performance e SEO.",
     "icone": "fas fa-bolt",
     "link": "https://qwik.builder.io/",
     "tags": ["framework", "frontend", "ressuscitação"],
-    "id": 7
+    "id": 7,
+    "exemplo_uso": "import { component$ } from '@builder.io/qwik';\nexport const MyComponent = component$(() => <div>Olá Qwik!</div>);",
+    "principais_recursos": [
+      "Resumability: carregamento instantâneo",
+      "Divisão de código granular",
+      "SEO otimizado",
+      "Interatividade sob demanda"
+    ],
+    "quando_usar": [
+      "Sites que precisam de carregamento instantâneo",
+      "Projetos com foco em SEO e performance"
+    ],
+    "quando_evitar": [
+      "Necessidade de grande ecossistema de plugins",
+      "Projetos que exigem maturidade de mercado"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://qwik.builder.io/docs/"
+      },
+      { "titulo": "Exemplos", "url": "https://qwik.builder.io/examples/" }
+    ],
+    "ano_lancamento": 2022,
+    "autor": "Builder.io"
   },
   {
     "titulo": "tRPC",
     "descricao": "Um feitiço de invocação que garante a conexão mística entre o cliente e o servidor usando a própria essência tipada do TypeScript.",
+    "descricao_longa": "tRPC permite criar APIs typesafe sem a necessidade de schemas ou geração de código. O cliente e o servidor compartilham tipos TypeScript, garantindo segurança e produtividade máxima no desenvolvimento fullstack.",
     "icone": "fas fa-link",
     "link": "https://trpc.io/",
     "tags": ["api", "typescript", "backend"],
-    "id": 8
+    "id": 8,
+    "exemplo_uso": "const user = await trpc.user.byId.query({ id: '1' });",
+    "principais_recursos": [
+      "APIs typesafe sem schemas",
+      "Integração com Next.js, SvelteKit, etc.",
+      "Sem necessidade de geração de código",
+      "Compartilhamento de tipos entre client/server"
+    ],
+    "quando_usar": [
+      "Projetos fullstack TypeScript",
+      "Necessidade de APIs rápidas e seguras"
+    ],
+    "quando_evitar": [
+      "Ambientes que não usam TypeScript",
+      "Necessidade de APIs REST convencionais"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://trpc.io/docs" },
+      { "titulo": "Exemplos", "url": "https://trpc.io/docs/examples" }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "Alex / tRPC Team"
   },
   {
     "titulo": "HTMX",
     "descricao": "O poder de estender a teia de HyperText, permitindo que a própria marcação execute comandos de invocação da escuridão.",
+    "descricao_longa": "HTMX permite adicionar interatividade a páginas HTML usando atributos customizados, sem a necessidade de JavaScript complexo. Ele facilita requisições AJAX, WebSockets e SSE diretamente no HTML, tornando o desenvolvimento web mais simples e declarativo.",
     "icone": "fas fa-wand-magic",
     "link": "https://htmx.org/",
     "tags": ["frontend", "micro-framework", "html"],
-    "id": 9
+    "id": 9,
+    "exemplo_uso": "<button hx-get='/api/dados' hx-target='#resultado'>Buscar</button>",
+    "principais_recursos": [
+      "Requisições AJAX via atributos HTML",
+      "Suporte a WebSockets e SSE",
+      "Progressive enhancement",
+      "Pequeno e fácil de integrar"
+    ],
+    "quando_usar": [
+      "Projetos que querem evitar JavaScript pesado",
+      "Sites com HTML server-rendered"
+    ],
+    "quando_evitar": [
+      "Aplicações SPA complexas",
+      "Necessidade de lógica client-side avançada"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://htmx.org/docs/" },
+      { "titulo": "Exemplos", "url": "https://htmx.org/examples/" }
+    ],
+    "ano_lancamento": 2020,
+    "autor": "Carson Gross"
   },
   {
     "titulo": "PlanetScale",
     "descricao": "Uma dimensão de banco de dados MySQL que se estende infinitamente, protegida contra a corrupção do tempo e falhas catastróficas.",
+    "descricao_longa": "PlanetScale é um banco de dados serverless baseado em MySQL, projetado para escalabilidade e alta disponibilidade. Ele oferece branching, deploys sem downtime e integrações modernas para aplicações cloud-native.",
     "icone": "fas fa-cloud-scale",
     "link": "https://planetscale.com/",
     "tags": ["banco de dados", "mysql", "serverless"],
-    "id": 10
+    "id": 10,
+    "exemplo_uso": "pscale connect mydb main",
+    "principais_recursos": [
+      "Branching de banco de dados",
+      "Deploys sem downtime",
+      "Escalabilidade horizontal",
+      "Baseado em MySQL"
+    ],
+    "quando_usar": [
+      "Aplicações cloud-native",
+      "Necessidade de deploys frequentes e seguros"
+    ],
+    "quando_evitar": [
+      "Ambientes on-premise",
+      "Necessidade de controle total do banco"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://docs.planetscale.com/"
+      },
+      {
+        "titulo": "Guia de Branching",
+        "url": "https://docs.planetscale.com/concepts/branching"
+      }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "PlanetScale Inc."
   },
   {
     "titulo": "Playwright",
     "descricao": "Um fantasma automatizado que percorre a masmorra do navegador, validando cada canto escuro da interface sem hesitar.",
+    "descricao_longa": "Playwright é uma ferramenta de automação de testes end-to-end para aplicações web. Suporta múltiplos navegadores (Chromium, Firefox, WebKit), execução paralela, screenshots, gravação de vídeos e testes em dispositivos móveis.",
     "icone": "fas fa-ghost",
     "link": "https://playwright.dev/",
     "tags": ["testes", "e2e", "automação"],
-    "id": 11
+    "id": 11,
+    "exemplo_uso": "const { test, expect } = require('@playwright/test');\ntest('homepage', async ({ page }) => {\n  await page.goto('https://example.com');\n  await expect(page).toHaveTitle(/Example/);\n});",
+    "principais_recursos": [
+      "Testes cross-browser",
+      "Execução paralela",
+      "Screenshots e vídeos automáticos",
+      "API moderna e intuitiva"
+    ],
+    "quando_usar": [
+      "Testes E2E robustos",
+      "Necessidade de automação cross-browser"
+    ],
+    "quando_evitar": [
+      "Projetos muito simples",
+      "Ambientes sem suporte a Node.js"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      { "titulo": "Exemplos", "url": "https://playwright.dev/docs/examples" }
+    ],
+    "ano_lancamento": 2020,
+    "autor": "Microsoft"
   },
   {
     "titulo": "Vue 3 (Composition API)",
     "descricao": "A transmutação alquímica de código, organizando elixires reativos em poções reutilizáveis e fáceis de misturar.",
+    "descricao_longa": "Vue 3 introduz a Composition API, permitindo organizar lógica reativa de forma mais flexível e reutilizável. O framework é leve, performático e fácil de aprender, sendo ideal para aplicações modernas e escaláveis.",
     "icone": "fab fa-vuejs",
     "link": "https://vuejs.org/",
     "tags": ["framework", "frontend", "composition"],
-    "id": 12
+    "id": 12,
+    "exemplo_uso": "import { ref } from 'vue';\nconst count = ref(0);",
+    "principais_recursos": [
+      "Composition API",
+      "Reatividade avançada",
+      "Componentização flexível",
+      "Ecossistema robusto"
+    ],
+    "quando_usar": [
+      "Projetos que buscam flexibilidade e escalabilidade",
+      "Equipes que valorizam produtividade"
+    ],
+    "quando_evitar": [
+      "Necessidade de tipagem estática forte",
+      "Projetos que exigem integração profunda com React"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      { "titulo": "Exemplos", "url": "https://vuejs.org/examples/" }
+    ],
+    "ano_lancamento": 2020,
+    "autor": "Evan You"
   },
   {
     "titulo": "Rust (Actix Web)",
     "descricao": "Uma armadura de ferro fundido para o servidor, garantindo que a execução seja livre de falhas e veloz como um raio espectral.",
+    "descricao_longa": "Actix Web é um framework web para Rust, focado em performance, segurança e robustez. Ele utiliza o sistema de tipos do Rust para garantir segurança em tempo de compilação e é ideal para APIs e servidores de alta performance.",
     "icone": "fab fa-rust",
     "link": "https://actix.rs/",
     "tags": ["backend", "linguagem", "performance"],
-    "id": 13
+    "id": 13,
+    "exemplo_uso": "use actix_web::{get, App, HttpServer, Responder};\n#[get('/')]\nasync fn index() -> impl Responder {\n  \"Hello, Actix!\"\n}",
+    "principais_recursos": [
+      "Performance extrema",
+      "Segurança de memória",
+      "Suporte a WebSockets",
+      "Ecossistema Rust"
+    ],
+    "quando_usar": [
+      "APIs de alta performance",
+      "Serviços que exigem segurança máxima"
+    ],
+    "quando_evitar": [
+      "Equipes sem experiência em Rust",
+      "Necessidade de desenvolvimento rápido"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://actix.rs/docs/" },
+      { "titulo": "Exemplos", "url": "https://github.com/actix/examples" }
+    ],
+    "ano_lancamento": 2017,
+    "autor": "Actix Project"
   },
   {
     "titulo": "FastAPI",
     "descricao": "O servo Python que atende a chamados HTTP com a rapidez de um dragão, cuspindo validação Pydantic em segundos.",
+    "descricao_longa": "FastAPI é um framework moderno para construção de APIs em Python, com foco em performance, validação automática e documentação interativa. Utiliza tipagem do Python e Pydantic para garantir segurança e produtividade.",
     "icone": "fab fa-python",
     "link": "https://fastapi.tiangolo.com/",
     "tags": ["framework", "backend", "python"],
-    "id": 14
+    "id": 14,
+    "exemplo_uso": "from fastapi import FastAPI\napp = FastAPI()\n@app.get('/')\ndef read_root():\n  return {\"Hello\": \"World\"}",
+    "principais_recursos": [
+      "Validação automática com Pydantic",
+      "Documentação OpenAPI integrada",
+      "Performance comparável ao Node.js/Go",
+      "Tipagem estática opcional"
+    ],
+    "quando_usar": [
+      "APIs REST rápidas e seguras",
+      "Projetos que valorizam documentação automática"
+    ],
+    "quando_evitar": [
+      "Necessidade de ORM muito avançado",
+      "Projetos que exigem frameworks tradicionais"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://fastapi.tiangolo.com/pt/"
+      },
+      {
+        "titulo": "Exemplos",
+        "url": "https://github.com/tiangolo/full-stack-fastapi-postgresql"
+      }
+    ],
+    "ano_lancamento": 2018,
+    "autor": "Sebastián Ramírez"
   },
   {
     "titulo": "Nx (Monorepo)",
     "descricao": "O mapa astral que organiza constelações de projetos sob um único céu, facilitando a coordenação mágica das dependências.",
+    "descricao_longa": "Nx é uma ferramenta para gerenciamento de monorepos, permitindo organizar múltiplos projetos e bibliotecas em um único repositório. Oferece caching inteligente, geração de código, lint, testes e integração com CI/CD.",
     "icone": "fas fa-sitemap",
     "link": "https://nx.dev/",
     "tags": ["tooling", "monorepo", "gerenciamento"],
-    "id": 15
+    "id": 15,
+    "exemplo_uso": "npx create-nx-workspace@latest",
+    "principais_recursos": [
+      "Gerenciamento de monorepos",
+      "Caching inteligente",
+      "Geração de código",
+      "Plugins para frameworks populares"
+    ],
+    "quando_usar": [
+      "Grandes equipes com múltiplos projetos",
+      "Necessidade de compartilhamento de código"
+    ],
+    "quando_evitar": [
+      "Projetos pequenos e simples",
+      "Necessidade de repositórios isolados"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://nx.dev/getting-started/intro"
+      },
+      { "titulo": "Plugins", "url": "https://nx.dev/packages" }
+    ],
+    "ano_lancamento": 2018,
+    "autor": "Nrwl"
   },
   {
     "titulo": "Turborepo",
     "descricao": "O motor a jato que impulsiona o cache do monorepo, ignorando rituais que já foram concluídos e selados.",
+    "descricao_longa": "Turborepo é uma ferramenta de build para monorepos, focada em caching e paralelização. Ela acelera builds, testes e deploys, integrando-se facilmente com CI/CD e projetos JavaScript/TypeScript.",
     "icone": "fas fa-gauge-high",
     "link": "https://turbo.build/repo",
     "tags": ["tooling", "monorepo", "performance"],
-    "id": 16
+    "id": 16,
+    "exemplo_uso": "npx create-turbo@latest",
+    "principais_recursos": [
+      "Caching de build e tarefas",
+      "Execução paralela",
+      "Integração com CI/CD",
+      "Fácil adoção em projetos existentes"
+    ],
+    "quando_usar": [
+      "Monorepos com builds lentos",
+      "Necessidade de deploys rápidos"
+    ],
+    "quando_evitar": [
+      "Projetos pequenos",
+      "Necessidade de gerenciamento avançado de dependências"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://turbo.build/repo/docs"
+      },
+      { "titulo": "Exemplos", "url": "https://turbo.build/repo/examples" }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "Vercel"
   },
   {
     "titulo": "Vitest",
     "descricao": "Um teste de pureza ultrarrápido, capaz de avaliar a essência do seu código sem carregar todo o peso do ambiente de invocação.",
+    "descricao_longa": "Vitest é um test runner ultrarrápido para projetos JavaScript e TypeScript, inspirado no Jest, mas otimizado para o ecossistema Vite. Suporta testes unitários, mocks, snapshots e integração com ferramentas modernas.",
     "icone": "fas fa-vial",
     "link": "https://vitest.dev/",
     "tags": ["testes", "javascript", "tooling"],
-    "id": 17
+    "id": 17,
+    "exemplo_uso": "import { describe, it, expect } from 'vitest';\ndescribe('sum', () => {\n  it('adds numbers', () => {\n    expect(1 + 1).toBe(2);\n  });\n});",
+    "principais_recursos": [
+      "Testes ultrarrápidos com Vite",
+      "Mocks e snapshots",
+      "Cobertura de código",
+      "API compatível com Jest"
+    ],
+    "quando_usar": [
+      "Projetos com Vite",
+      "Necessidade de testes rápidos e modernos"
+    ],
+    "quando_evitar": [
+      "Projetos fora do ecossistema Vite",
+      "Necessidade de integração com ferramentas legadas"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://vitest.dev/guide/" },
+      { "titulo": "Exemplos", "url": "https://vitest.dev/guide/examples.html" }
+    ],
+    "ano_lancamento": 2022,
+    "autor": "Anthony Fu"
   },
   {
     "titulo": "Alpine.js",
     "descricao": "Pequenos talismãs de JavaScript embutidos diretamente no HTML, concedendo poderes reativos menores sem a necessidade de um grande círculo arcano.",
+    "descricao_longa": "Alpine.js é um micro-framework para adicionar reatividade a páginas HTML usando atributos customizados. Ideal para interações simples, menus, modais e componentes leves, sem a complexidade de frameworks completos.",
     "icone": "fas fa-leaf",
     "link": "https://alpinejs.dev/",
     "tags": ["framework", "frontend", "leve"],
-    "id": 18
+    "id": 18,
+    "exemplo_uso": "<div x-data=\"{ open: false }\">\n  <button @click=\"open = !open\">Toggle</button>\n  <span x-show=\"open\">Aberto!</span>\n</div>",
+    "principais_recursos": [
+      "Reatividade via atributos HTML",
+      "Pequeno e leve (~10kb)",
+      "Fácil de integrar em projetos existentes",
+      "Sintaxe inspirada em Vue"
+    ],
+    "quando_usar": [
+      "Interações simples em páginas HTML",
+      "Projetos que não querem frameworks pesados"
+    ],
+    "quando_evitar": [
+      "Aplicações SPA complexas",
+      "Necessidade de gerenciamento avançado de estado"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://alpinejs.dev/start-here"
+      },
+      { "titulo": "Exemplos", "url": "https://alpinejs.dev/components" }
+    ],
+    "ano_lancamento": 2019,
+    "autor": "Caleb Porzio"
   },
   {
     "titulo": "WebAssembly (Wasm)",
     "descricao": "A linguagem ancestral da máquina, traduzindo feitiços complexos de outras dimensões para execução na velocidade da luz.",
+    "descricao_longa": "WebAssembly (Wasm) é um formato binário para execução de código em navegadores e servidores, permitindo rodar linguagens como Rust, C, C++ e Go na web com performance próxima ao nativo.",
     "icone": "fas fa-gears",
     "link": "https://webassembly.org/",
     "tags": ["performance", "runtime", "linguagem"],
-    "id": 19
+    "id": 19,
+    "exemplo_uso": "fetch('module.wasm').then(response => response.arrayBuffer())\n  .then(bytes => WebAssembly.instantiate(bytes));",
+    "principais_recursos": [
+      "Execução de código quase nativo",
+      "Suporte a múltiplas linguagens",
+      "Portabilidade entre navegadores",
+      "Segurança de sandbox"
+    ],
+    "quando_usar": [
+      "Apps que exigem alta performance na web",
+      "Portar código legado para o navegador"
+    ],
+    "quando_evitar": [
+      "Projetos puramente JavaScript",
+      "Necessidade de debugging simples"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://webassembly.org/docs/"
+      },
+      { "titulo": "Exemplos", "url": "https://webassembly.org/demo/" }
+    ],
+    "ano_lancamento": 2017,
+    "autor": "W3C Community Group"
   },
   {
     "titulo": "Supabase",
     "descricao": "Um portal aberto para os mistérios do PostgreSQL, adornado com chaves de autenticação e sussurros de dados em tempo real.",
+    "descricao_longa": "Supabase é uma plataforma open source que oferece backend-as-a-service sobre PostgreSQL, incluindo autenticação, APIs REST e GraphQL, storage e dados em tempo real. É uma alternativa moderna ao Firebase.",
     "icone": "fas fa-database",
     "link": "https://supabase.com/",
     "tags": ["baas", "banco de dados", "backend"],
-    "id": 20
+    "id": 20,
+    "exemplo_uso": "const { data, error } = await supabase.from('users').select('*');",
+    "principais_recursos": [
+      "APIs REST e GraphQL automáticas",
+      "Autenticação integrada",
+      "Dados em tempo real",
+      "Baseado em PostgreSQL"
+    ],
+    "quando_usar": [
+      "Projetos que querem backend pronto rapidamente",
+      "Necessidade de dados em tempo real"
+    ],
+    "quando_evitar": [
+      "Necessidade de customização extrema do backend",
+      "Ambientes on-premise restritos"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://supabase.com/docs" },
+      {
+        "titulo": "Exemplos",
+        "url": "https://supabase.com/docs/guides/examples"
+      }
+    ],
+    "ano_lancamento": 2020,
+    "autor": "Supabase Team"
   },
   {
     "titulo": "Redis Stack",
     "descricao": "Uma cripta de memória que guarda segredos temporários e executa magias complexas de busca em um piscar de olhos espectral.",
+    "descricao_longa": "Redis Stack é uma extensão do Redis tradicional, incluindo suporte a JSON, busca full-text, grafos, streams e time series. Ideal para caching, pub/sub, sessões e dados temporários de alta performance.",
     "icone": "fab fa-stack-overflow",
     "link": "https://redis.io/",
     "tags": ["banco de dados", "cache", "nosql"],
-    "id": 21
+    "id": 21,
+    "exemplo_uso": "SET user:1 '{\"name\": \"Alice\"}'",
+    "principais_recursos": [
+      "Cache em memória ultrarrápido",
+      "Suporte a JSON, grafos, streams",
+      "Busca full-text",
+      "Pub/Sub e time series"
+    ],
+    "quando_usar": [
+      "Caching, sessões e filas",
+      "Necessidade de dados temporários rápidos"
+    ],
+    "quando_evitar": [
+      "Armazenamento de dados críticos a longo prazo",
+      "Necessidade de transações complexas"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://redis.io/docs/stack/"
+      },
+      {
+        "titulo": "Exemplos",
+        "url": "https://redis.io/docs/stack/get-started/"
+      }
+    ],
+    "ano_lancamento": 2022,
+    "autor": "Redis Ltd."
   },
   {
     "titulo": "ClickHouse",
     "descricao": "O oráculo analítico que devora vastos pergaminhos de dados e revela padrões escondidos nas sombras do Big Data.",
+    "descricao_longa": "ClickHouse é um banco de dados OLAP open source, projetado para análise de grandes volumes de dados em tempo real. Ele oferece consultas analíticas rápidas, compressão eficiente e escalabilidade horizontal.",
     "icone": "fas fa-chart-line",
     "link": "https://clickhouse.com/",
     "tags": ["banco de dados", "analytics", "olap"],
-    "id": 22
+    "id": 22,
+    "exemplo_uso": "SELECT count() FROM events WHERE event_date = today();",
+    "principais_recursos": [
+      "Consultas analíticas em tempo real",
+      "Alta compressão de dados",
+      "Escalabilidade horizontal",
+      "Open source"
+    ],
+    "quando_usar": [
+      "Big Data analytics",
+      "Dashboards e relatórios em tempo real"
+    ],
+    "quando_evitar": [
+      "Transações OLTP complexas",
+      "Necessidade de joins relacionais avançados"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://clickhouse.com/docs/en/"
+      },
+      {
+        "titulo": "Exemplos",
+        "url": "https://clickhouse.com/docs/en/getting-started/example-datasets/"
+      }
+    ],
+    "ano_lancamento": 2016,
+    "autor": "Yandex"
   },
   {
     "titulo": "Go (Gin Framework)",
     "descricao": "Uma armação robusta e eficiente para o servidor, erguida com a simplicidade e velocidade da linguagem Go, resistente a trevas.",
+    "descricao_longa": "Gin é um framework web para Go, focado em performance e simplicidade. Ele oferece roteamento rápido, middleware, validação e fácil integração com o ecossistema Go.",
     "icone": "fas fa-crow",
     "link": "https://gin-gonic.com/",
     "tags": ["framework", "backend", "go"],
-    "id": 23
+    "id": 23,
+    "exemplo_uso": "import \"github.com/gin-gonic/gin\"\nr := gin.Default()\nr.GET(\"/ping\", func(c *gin.Context) {\n  c.JSON(200, gin.H{\"message\": \"pong\"})\n})",
+    "principais_recursos": [
+      "Roteamento rápido",
+      "Middleware flexível",
+      "Validação e binding",
+      "Documentação clara"
+    ],
+    "quando_usar": [
+      "APIs REST em Go",
+      "Necessidade de performance e simplicidade"
+    ],
+    "quando_evitar": [
+      "Projetos que exigem ORM avançado",
+      "Necessidade de recursos enterprise"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Oficial",
+        "url": "https://gin-gonic.com/docs/"
+      },
+      { "titulo": "Exemplos", "url": "https://github.com/gin-gonic/examples" }
+    ],
+    "ano_lancamento": 2014,
+    "autor": "Manu Mtz-Almeida"
   },
   {
     "titulo": "Clerk",
     "descricao": "O selo de autenticação que guarda as portas do reino digital, gerenciando identidades com um toque de mágica criptográfica.",
+    "descricao_longa": "Clerk é uma plataforma de autenticação e gerenciamento de usuários para aplicações web e mobile. Oferece autenticação social, multifator, gerenciamento de sessão e UI pronta para uso.",
     "icone": "fas fa-id-badge",
     "link": "https://clerk.com/",
     "tags": ["autenticacao", "baas", "frontend"],
-    "id": 24
+    "id": 24,
+    "exemplo_uso": "import { ClerkProvider } from '@clerk/clerk-react';\n<ClerkProvider frontendApi=\"...\">...</ClerkProvider>",
+    "principais_recursos": [
+      "Autenticação social e multifator",
+      "Gerenciamento de sessão",
+      "UI pronta para uso",
+      "APIs REST e GraphQL"
+    ],
+    "quando_usar": [
+      "Projetos que precisam de autenticação rápida",
+      "Necessidade de login social e multifator"
+    ],
+    "quando_evitar": [
+      "Necessidade de controle total sobre autenticação",
+      "Ambientes on-premise restritos"
+    ],
+    "links_uteis": [
+      { "titulo": "Documentação Oficial", "url": "https://clerk.com/docs" },
+      { "titulo": "Exemplos", "url": "https://clerk.com/docs/examples" }
+    ],
+    "ano_lancamento": 2020,
+    "autor": "Clerk Inc."
   },
   {
     "titulo": "Edge Functions",
     "descricao": "Pequenos espíritos invocados para executar rituais na borda do mundo, próximos aos usuários, diminuindo a latência da jornada.",
+    "descricao_longa": "Edge Functions são funções serverless executadas em pontos de presença (edge) próximos ao usuário, reduzindo latência e melhorando a experiência. Usadas para personalização, autenticação, reescrita de requests e mais.",
     "icone": "fas fa-globe",
     "link": "https://vercel.com/docs/concepts/functions/edge-functions",
     "tags": ["serverless", "cdn", "backend"],
-    "id": 25
+    "id": 25,
+    "exemplo_uso": "export default function handler(req) {\n  return new Response('Hello from the edge!');\n}",
+    "principais_recursos": [
+      "Execução próxima ao usuário",
+      "Baixa latência",
+      "Escalabilidade automática",
+      "Integração com plataformas CDN"
+    ],
+    "quando_usar": [
+      "Personalização de conteúdo em tempo real",
+      "Autenticação e reescrita de requests"
+    ],
+    "quando_evitar": [
+      "Processamento pesado ou de longa duração",
+      "Necessidade de persistência de estado"
+    ],
+    "links_uteis": [
+      {
+        "titulo": "Documentação Vercel",
+        "url": "https://vercel.com/docs/concepts/functions/edge-functions"
+      },
+      {
+        "titulo": "Exemplos",
+        "url": "https://vercel.com/templates/edge-functions"
+      }
+    ],
+    "ano_lancamento": 2021,
+    "autor": "Vercel"
   }
 ]

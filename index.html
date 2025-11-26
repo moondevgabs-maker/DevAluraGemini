@@ -1,99 +1,657 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GABS • Grimório Tecnológico</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="style.css" />
-    <title>Gabs | MoonDev - Base de Conhecimento</title>
+    <style>
+      :root {
+        --bg-main: #181828;
+        --bg-card: #23233a;
+        --color-title: #bdaaff;
+        --color-icon: #a78bfa;
+        --color-desc: #e0e0f0;
+        --color-tag-bg: #2d2d4d;
+        --color-tag-text: #bdaaff;
+        --color-link: #a78bfa;
+        --color-link-hover: #fff;
+        --shadow-card: 0 2px 16px #7c3aed22;
+        --shadow-title: 0 2px 12px #7c3aed88, 0 1px 0 #23233a;
+        --shadow-icon: 0 1px 6px #7c3aed55, 0 1px 0 #181828;
+      }
+      body {
+        background: var(--bg-main);
+        color: var(--color-desc);
+        font-family: "Inter", Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: var(--bg-main);
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        /* Adiciona Flexbox para organização interna dos elementos */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      header h1 {
+        color: var(--color-title);
+        font-family: "Cinzel", serif;
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: var(--shadow-title);
+        margin: 0 0 0.5rem 0;
+      }
+      /* Novo estilo para o contêiner do GIF */
+      .gif-container {
+        margin-bottom: 0.5rem; /* Ajustado para aproximar da busca */
+        line-height: 0;
+      }
+      .gif-container img {
+        width: 250px; /* Tamanho corrigido para ser visível */
+        height: auto;
+        opacity: 0.8;
+        vertical-align: middle;
+        border-radius: 50%; /* Adiciona borda circular para estilo */
+        box-shadow: 0 0 10px 2px var(--color-icon); /* Brilho temático */
+      }
+      /* Estilo da Barra de Busca e Botão */
+      .search-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem; /* Espaço abaixo da busca */
+      }
+      .search-container input {
+        padding: 0.75rem 1.25rem;
+        border-radius: 2rem;
+        border: 2px solid var(--color-tag-bg);
+        background: var(--bg-card);
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        color: var(--color-desc);
+        width: 25rem;
+        max-width: 80vw;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      .search-container input:focus {
+        outline: none;
+        border-color: var(--color-icon);
+        box-shadow: 0 0 10px var(--color-icon);
+      }
+      .search-container input::placeholder {
+        color: var(--color-tag-text);
+        opacity: 0.7;
+      }
+      .search-container button {
+        padding: 0.75rem 1.5rem;
+        border-radius: 2rem;
+        border: none;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        background-color: var(--color-icon);
+        color: var(--bg-main);
+        transition: all 0.3s ease;
+      }
+      .search-container button:hover {
+        background-color: var(--color-link-hover);
+        color: var(--bg-main);
+        transform: scale(1.05);
+      }
+      .header-icon {
+        color: var(--color-icon);
+        font-size: 2.2rem;
+        margin: 0 0.5rem;
+        text-shadow: var(--shadow-icon);
+        vertical-align: middle;
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+        flex-grow: 1;
+      }
+      .card {
+        background: var(--bg-card);
+        border-radius: 1.2rem;
+        box-shadow: var(--shadow-card);
+        padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transition: transform 0.15s, box-shadow 0.15s;
+        outline: none;
+      }
+      .card:focus-within,
+      .card:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 4px 32px #a78bfa44;
+      }
+      .card-icon {
+        color: var(--color-icon);
+        font-size: 2.3rem;
+        margin-bottom: 0.7rem;
+        text-shadow: var(--shadow-icon);
+        filter: none;
+      }
+      .card-title {
+        color: var(--color-title);
+        font-family: "Cinzel", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: 1px;
+        text-shadow: 0 1px 4px #7c3aed33;
+      }
+      .card-desc {
+        color: var(--color-desc);
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .card-tag {
+        background: var(--color-tag-bg);
+        color: var(--color-tag-text);
+        font-size: 0.85rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        user-select: none;
+      }
+      .card-link {
+        color: var(--color-link);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-top: auto;
+        transition: color 0.15s;
+        outline: none;
+      }
+      .card-link:focus,
+      .card-link:hover {
+        color: var(--color-link-hover);
+        text-decoration: underline;
+      }
+      /* CSS do Footer (mantido) */
+      footer {
+        background: var(--bg-card);
+        color: var(--color-desc);
+        text-align: center;
+        padding: 1.5rem 1rem;
+        border-top: 1px solid #7c3aed33;
+      }
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .social-links {
+        margin-top: 0.5rem;
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+      }
+      .social-link {
+        color: var(--color-icon);
+        font-size: 1.8rem;
+        text-decoration: none;
+        transition: color 0.15s, transform 0.15s;
+        outline: none;
+      }
+      .social-link:focus,
+      .social-link:hover {
+        color: var(--color-link-hover);
+        transform: scale(1.1);
+      }
+      .footer-content p {
+        font-size: 0.9rem;
+        margin: 0;
+        margin-bottom: 0.5rem;
+      }
+      /* Fim do CSS do Footer */
+
+      @media (max-width: 900px) {
+        main {
+          gap: 1.2rem;
+        }
+        .card {
+          width: 95vw;
+          max-width: 400px;
+        }
+        .search-container input {
+          width: 70vw;
+        }
+      }
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.5rem;
+        }
+        .card {
+          padding: 1rem 0.7rem;
+          width: 98vw;
+          max-width: 98vw;
+        }
+        .search-container {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .search-container input,
+        .search-container button {
+          width: 90%;
+        }
+      }
+    </style>
   </head>
   <body>
-    <main class="main-content">
-      <header>
-        <h1>✨🌑 Gabs • MoonDev 🌑✨</h1>
+    <header>
+      <h1>GRIMÓRIO TECNOLÓGICO</h1>
 
-        <div class="profile-frame">
-          <img
-            src="https://i.pinimg.com/originals/ab/04/d9/ab04d93de8bd3d466b034da9e91fd807.gif"
-            alt="GIF animado de Ravena (RavenMoon)."
-            class="profile-pic"
-          />
-        </div>
+      <!-- Contêiner do GIF (Corvo) -->
+      <div class="gif-container">
+        <img
+          src="https://media1.tenor.com/m/KCsRd2-YHA4AAAAd/raven-teentitans.gif"
+          alt="GIF de um corvo animado, símbolo do grimório."
+          title="MoonDev Raven"
+        />
+      </div>
 
-        <section
-          class="social-links-container"
-          aria-label="Links para perfis sociais"
-        >
+      <!-- Barra de Busca - Funcionalidade no JS (AGORA ABAIXO DO GIF) -->
+      <div class="search-container">
+        <input
+          type="text"
+          id="busca-input"
+          placeholder="Busque por feitiços (ex: frontend, ssr, database)..."
+          aria-label="Campo de busca"
+        />
+        <button id="botao-busca" aria-label="Buscar Tecnologias">Buscar</button>
+      </div>
+
+      <!-- LINKS SOCIAIS REMOVIDOS DO HEADER -->
+    </header>
+
+    <main
+      id="cards-container"
+      aria-label="Lista de tecnologias em destaque"
+    ></main>
+
+    <footer>
+      <div class="footer-content">
+        <p>Criado por Gabs • MoonDev com 🧙 CSS e ✨ JS</p>
+        <div class="social-links">
+          <!-- Links do footer, mantidos aqui -->
+          <a
+            href="https://www.linkedin.com/in/gabriela-oliveira-324677125"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Meu Perfil no LinkedIn"
+          >
+            <i class="fab fa-linkedin"></i>
+          </a>
           <a
             href="https://github.com/moondevgabs-maker"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub de Gabs MoonDev"
+            class="social-link"
+            aria-label="Meu Perfil no GitHub"
           >
-            <i class="fab fa-github"></i> GitHub
+            <i class="fab fa-github"></i>
           </a>
-          <a
-            href="https://www.linkedin.com/in/gabriela-oliveira-324677125/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn de Gabriela Oliveira"
-          >
-            <i class="fab fa-linkedin-in"></i> LinkedIn
-          </a>
-        </section>
-
-        <div class="about-me">
-          <p><strong>🜁 Sobre Mim — O Caminho Entre Sombras</strong></p>
-          <p>
-            🔭 Dominando a arte do desenvolvimento web e design gráfico,
-            moldando interfaces com precisão e magia.
-          </p>
-          <p>
-            🌱 Evoluindo em **HTML**, **CSS**, **JavaScript**, Front-end e Web
-            Design.
-          </p>
-          <p>
-            ⚡ Compulsiva por conhecimento — sempre aprendendo ferramentas,
-            códigos e mistérios.
-          </p>
-          <p>
-            🌌 Fascinada pela estética sombria, Ravena, tecnologia e mundos
-            fantásticos.
-          </p>
-          <p>
-            ♿ Acessibilidade e diversidade não são convenientes: são parte da
-            magia.
-          </p>
-          <p>🕯️ • ✦ • ⛧ • ✦ • 🕯️</p>
         </div>
-
-        <div class="search-container">
-          <input
-            type="text"
-            id="search-input"
-            placeholder="Encontre o Caminho Entre as Sombras"
-            aria-label="Campo de busca"
-          />
-          <button id="botao-busca">Buscar</button>
-        </div>
-      </header>
-
-      <section
-        class="knowledge-cards"
-        aria-label="Base de Conhecimento e Projetos"
-      ></section>
-    </main>
-
-    <footer class="footer">
-      <p>© 2025 MoonDev. Azarath Metrion Zinthos.</p>
+      </div>
     </footer>
+    <script>
+      // JSON dos cards (conteúdo do JS mantido inalterado)
+      const cardsData = [
+        {
+          titulo: "SvelteKit",
+          descricao:
+            "O caldeirão que ferve componentes, forjando aplicações que flutuam na névoa da velocidade.",
+          icone: "fab fa-svelte",
+          link: "https://kit.svelte.dev/",
+          tags: ["framework", "frontend", "ssr"],
+          id: 1,
+        },
+        {
+          titulo: "Astro",
+          descricao:
+            "Uma lanterna mágica que ilumina apenas o que é essencial, deixando o peso dos feitiços oculto nas sombras.",
+          icone: "fas fa-lightbulb",
+          link: "https://astro.build/",
+          tags: ["ssr", "static", "tooling"],
+          id: 2,
+        },
+        {
+          titulo: "Bun",
+          descricao:
+            "O novo elemental de JavaScript, invocado para acelerar rituais de execução e testes a velocidades sobrenaturais.",
+          icone: "fas fa-rabbit-fast",
+          link: "https://bun.sh/",
+          tags: ["runtime", "tooling", "javascript"],
+          id: 3,
+        },
+        {
+          titulo: "SurrealDB",
+          descricao:
+            "Um grimório poliglota que guarda segredos em formato gráfico, relacional e de documentos sob um único selo arcano.",
+          icone: "fas fa-database",
+          link: "https://surrealdb.com/",
+          tags: ["banco de dados", "multimodelo", "nosql"],
+          id: 4,
+        },
+        {
+          titulo: "SolidJS",
+          descricao:
+            "Este pacto oferece reatividade sem o peso do DOM virtual, um espelho puro que reflete o estado sem ilusões.",
+          icone: "fas fa-gem",
+          link: "https://www.solidjs.com/",
+          tags: ["framework", "frontend", "reatividade"],
+          id: 5,
+        },
+        {
+          titulo: "Deno",
+          descricao:
+            "Um guardião selado que elimina as maldições de segurança herdadas, exigindo permissões claras para seus rituais de execução.",
+          icone: "fab fa-deno",
+          link: "https://deno.com/",
+          tags: ["runtime", "typescript", "backend"],
+          id: 6,
+        },
+        {
+          titulo: "Qwik",
+          descricao:
+            "A arte da ressuscitação instantânea, onde o código permanece adormecido até o toque da interação do usuário, economizando energia mágica.",
+          icone: "fas fa-bolt",
+          link: "https://qwik.builder.io/",
+          tags: ["framework", "frontend", "ressuscitação"],
+          id: 7,
+        },
+        {
+          titulo: "tRPC",
+          descricao:
+            "Um feitiço de invocação que garante a conexão mística entre o cliente e o servidor usando a própria essência tipada do TypeScript.",
+          icone: "fas fa-link",
+          link: "https://trpc.io/",
+          tags: ["api", "typescript", "backend"],
+          id: 8,
+        },
+        {
+          titulo: "HTMX",
+          descricao:
+            "O poder de estender a teia de HyperText, permitindo que a própria marcação execute comandos de invocação da escuridão.",
+          icone: "fas fa-wand-magic",
+          link: "https://htmx.org/",
+          tags: ["frontend", "micro-framework", "html"],
+          id: 9,
+        },
+        {
+          titulo: "PlanetScale",
+          descricao:
+            "Uma dimensão de banco de dados MySQL que se estende infinitamente, protegida contra a corrupção do tempo e falhas catastróficas.",
+          icone: "fas fa-cloud-scale",
+          link: "https://planetscale.com/",
+          tags: ["banco de dados", "mysql", "serverless"],
+          id: 10,
+        },
+        {
+          titulo: "Playwright",
+          descricao:
+            "Um fantasma automatizado que percorre a masmorra do navegador, validando cada canto escuro da interface sem hesitar.",
+          icone: "fas fa-ghost",
+          link: "https://playwright.dev/",
+          tags: ["testes", "e2e", "automação"],
+          id: 11,
+        },
+        {
+          titulo: "Vue 3 (Composition API)",
+          descricao:
+            "A transmutação alquímica de código, organizando elixires reativos em poções reutilizáveis e fáceis de misturar.",
+          icone: "fab fa-vuejs",
+          link: "https://vuejs.org/",
+          tags: ["framework", "frontend", "composition"],
+          id: 12,
+        },
+        {
+          titulo: "Rust (Actix Web)",
+          descricao:
+            "Uma armadura de ferro fundido para o servidor, garantindo que a execução seja livre de falhas e veloz como um raio espectral.",
+          icone: "fab fa-rust",
+          link: "https://actix.rs/",
+          tags: ["backend", "linguagem", "performance"],
+          id: 13,
+        },
+        {
+          titulo: "FastAPI",
+          descricao:
+            "O servo Python que atende a chamados HTTP com a rapidez de um dragão, cuspindo validação Pydantic em segundos.",
+          icone: "fab fa-python",
+          link: "https://fastapi.tiangolo.com/",
+          tags: ["framework", "backend", "python"],
+          id: 14,
+        },
+        {
+          titulo: "Nx (Monorepo)",
+          descricao:
+            "O mapa astral que organiza constelações de projetos sob um único céu, facilitando a coordenação mágica das dependências.",
+          icone: "fas fa-sitemap",
+          link: "https://nx.dev/",
+          tags: ["tooling", "monorepo", "gerenciamento"],
+          id: 15,
+        },
+        {
+          titulo: "Turborepo",
+          descricao:
+            "O motor a jato que impulsiona o cache do monorepo, ignorando rituais que já foram concluídos e selados.",
+          icone: "fas fa-gauge-high",
+          link: "https://turbo.build/repo",
+          tags: ["tooling", "monorepo", "performance"],
+          id: 16,
+        },
+        {
+          titulo: "Vitest",
+          descricao:
+            "Um teste de pureza ultrarrápido, capaz de avaliar a essência do seu código sem carregar todo o peso do ambiente de invocação.",
+          icone: "fas fa-vial",
+          link: "https://vitest.dev/",
+          tags: ["testes", "javascript", "tooling"],
+          id: 17,
+        },
+        {
+          titulo: "Alpine.js",
+          descricao:
+            "Pequenos talismãs de JavaScript embutidos diretamente no HTML, concedendo poderes reativos menores sem a necessidade de um grande círculo arcano.",
+          icone: "fas fa-leaf",
+          link: "https://alpinejs.dev/",
+          tags: ["framework", "frontend", "leve"],
+          id: 18,
+        },
+        {
+          titulo: "WebAssembly (Wasm)",
+          descricao:
+            "A linguagem ancestral da máquina, traduzindo feitiços complexos de outras dimensões para execução na velocidade da luz.",
+          icone: "fas fa-gears",
+          link: "https://webassembly.org/",
+          tags: ["performance", "runtime", "linguagem"],
+          id: 19,
+        },
+        {
+          titulo: "Supabase",
+          descricao:
+            "Um portal aberto para os mistérios do PostgreSQL, adornado com chaves de autenticação e sussurros de dados em tempo real.",
+          icone: "fas fa-database",
+          link: "https://supabase.com/",
+          tags: ["baas", "banco de dados", "backend"],
+          id: 20,
+        },
+        {
+          titulo: "Redis Stack",
+          descricao:
+            "Uma cripta de memória que guarda segredos temporários e executa magias complexas de busca em um piscar de olhos espectral.",
+          icone: "fab fa-stack-overflow",
+          link: "https://redis.io/",
+          tags: ["banco de dados", "cache", "nosql"],
+          id: 21,
+        },
+        {
+          titulo: "ClickHouse",
+          descricao:
+            "O oráculo analítico que devora vastos pergaminhos de dados e revela padrões escondidos nas sombras do Big Data.",
+          icone: "fas fa-chart-line",
+          link: "https://clickhouse.com/",
+          tags: ["banco de dados", "analytics", "olap"],
+          id: 22,
+        },
+        {
+          titulo: "Go (Gin Framework)",
+          descricao:
+            "Uma armação robusta e eficiente para o servidor, erguida com a simplicidade e velocidade da linguagem Go, resistente a trevas.",
+          icone: "fas fa-crow",
+          link: "https://gin-gonic.com/",
+          tags: ["framework", "backend", "go"],
+          id: 23,
+        },
+        {
+          titulo: "Clerk",
+          descricao:
+            "O selo de autenticação que guarda as portas do reino digital, gerenciando identidades com um toque de mágica criptográfica.",
+          icone: "fas fa-id-badge",
+          link: "https://clerk.com/",
+          tags: ["autenticacao", "baas", "frontend"],
+          id: 24,
+        },
+        {
+          titulo: "Edge Functions",
+          descricao:
+            "Pequenos espíritos invocados para executar rituais na borda do mundo, próximos aos usuários, diminuindo a latência da jornada.",
+          icone: "fas fa-globe",
+          link: "https://vercel.com/docs/concepts/functions/edge-functions",
+          tags: ["serverless", "cdn", "backend"],
+          id: 25,
+        },
+      ];
 
-    <script src="script.js"></script>
+      // Renderização dos cards
+      const container = document.getElementById("cards-container");
+      cardsData.forEach((card) => {
+        const cardEl = document.createElement("section");
+        cardEl.className = "card";
+        cardEl.tabIndex = 0;
+        cardEl.setAttribute("aria-labelledby", `card-title-${card.id}`);
+
+        cardEl.innerHTML = `
+        <i class="${card.icone} card-icon" aria-hidden="true"></i>
+        <h2 class="card-title" id="card-title-${card.id}">${card.titulo}</h2>
+        <p class="card-desc">${card.descricao}</p>
+        <div class="card-tags" aria-label="Tags">
+          ${card.tags
+            .map((tag) => `<span class="card-tag">${tag}</span>`)
+            .join("")}
+        </div>
+        <a class="card-link" href="${
+          card.link
+        }" target="_blank" rel="noopener noreferrer" aria-label="Abrir site oficial de ${
+          card.titulo
+        }">Site oficial</a>
+      `;
+        container.appendChild(cardEl);
+      });
+
+      // --- Funcionalidade de Busca (Adicionada) ---
+
+      // Função de filtro simples
+      function filterCards(query) {
+        const lowerQuery = query.toLowerCase().trim();
+        const filteredData = cardsData.filter((card) => {
+          const tagsMatch = card.tags.some((tag) =>
+            tag.toLowerCase().includes(lowerQuery)
+          );
+          const titleMatch = card.titulo.toLowerCase().includes(lowerQuery);
+          const descMatch = card.descricao.toLowerCase().includes(lowerQuery);
+          return tagsMatch || titleMatch || descMatch;
+        });
+
+        // Recarrega o container com os resultados
+        const container = document.getElementById("cards-container");
+        container.innerHTML = "";
+
+        if (filteredData.length === 0) {
+          container.innerHTML =
+            '<p style="text-align: center; color: var(--color-desc); width: 100%;">Nenhum feitiço encontrado para o termo: <strong>' +
+            query +
+            "</strong></p>";
+        } else {
+          filteredData.forEach((card) => {
+            const cardEl = document.createElement("section");
+            cardEl.className = "card";
+            cardEl.tabIndex = 0;
+            cardEl.setAttribute("aria-labelledby", `card-title-${card.id}`);
+
+            cardEl.innerHTML = `
+                <i class="${card.icone} card-icon" aria-hidden="true"></i>
+                <h2 class="card-title" id="card-title-${card.id}">${
+              card.titulo
+            }</h2>
+                <p class="card-desc">${card.descricao}</p>
+                <div class="card-tags" aria-label="Tags">
+                  ${card.tags
+                    .map((tag) => `<span class="card-tag">${tag}</span>`)
+                    .join("")}
+                </div>
+                <a class="card-link" href="${
+                  card.link
+                }" target="_blank" rel="noopener noreferrer" aria-label="Abrir site oficial de ${
+              card.titulo
+            }">Site oficial</a>
+              `;
+            container.appendChild(cardEl);
+          });
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("busca-input");
+        const searchButton = document.getElementById("botao-busca");
+
+        if (searchButton && searchInput) {
+          searchButton.addEventListener("click", () => {
+            filterCards(searchInput.value);
+          });
+
+          // Permite buscar ao pressionar Enter (Semana 5)
+          searchInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              filterCards(searchInput.value);
+            }
+          });
+        }
+      });
+    </script>
   </body>
 </html>
